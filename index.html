@@ -8,10 +8,10 @@
     <meta property="og:title" content="Bảng Giá Chụp Kỷ Yếu | Chu Toàn Foto">
     <meta property="og:description" content="Lưu giữ thanh xuân rực rỡ. Hỗ trợ phụ kiện, trả toàn bộ file gốc. Xem ngay bảng giá chi tiết!">
     
-    <!-- ẢNH PREVIEW CẬP NHẬT MỚI NHẤT VỚI NÚT TO RÕ -->
-    <meta property="og:image" content="https://res.cloudinary.com/uogkte7b/image/upload/c_pad,w_1200,h_630,b_black,f_auto,q_auto/v1789918684/Screenshot_2026-09-20_223620.png">
-    <meta property="og:image:secure_url" content="https://res.cloudinary.com/uogkte7b/image/upload/c_pad,w_1200,h_630,b_black,f_auto,q_auto/v1789918684/Screenshot_2026-09-20_223620.png">
-    <meta property="og:image:type" content="image/png">
+    <!-- ẢNH PREVIEW MỚI (1200x630) -->
+    <meta property="og:image" content="https://res.cloudinary.com/uogkte7b/image/upload/v1796238130/Bang-gia-ky-yeu-preview.jpg">
+    <meta property="og:image:secure_url" content="https://res.cloudinary.com/uogkte7b/image/upload/v1796238130/Bang-gia-ky-yeu-preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     
@@ -19,14 +19,15 @@
     <meta property="og:type" content="website">
     
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://res.cloudinary.com/uogkte7b/image/upload/c_pad,w_1200,h_630,b_black,f_auto,q_auto/v1789918684/Screenshot_2026-09-20_223620.png">
+    <meta name="twitter:title" content="Bảng Giá Chụp Kỷ Yếu | Chu Toàn Foto">
+    <meta name="twitter:description" content="Lưu giữ thanh xuân rực rỡ. Hỗ trợ phụ kiện, trả toàn bộ file gốc. Xem ngay bảng giá chi tiết!">
+    <meta name="twitter:image" content="https://res.cloudinary.com/uogkte7b/image/upload/v1796238130/Bang-gia-ky-yeu-preview.jpg">
 
     <title>Bảng Giá Kỷ Yếu - Chu Toàn (Liquid Glass PRO)</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --accent: #ffffff; 
-            --gold: #d4af37; 
             --text-main: #f0f0f0;
             --border-light: rgba(255, 255, 255, 0.15);
             
@@ -198,11 +199,11 @@
         }
 
         .details-section {
-            padding: 15px 15px 30px;
+            padding: 15px 12px 30px;
         }
 
         .details-box {
-            padding: 22px 22px;
+            padding: 20px 16px 20px 18px;
             border-radius: 0 14px 14px 0;
             border-left: 3px solid var(--accent);
         }
@@ -213,12 +214,16 @@
             list-style: none;
             padding: 0;
             margin: 0;
-            font-size: 14.5px;
+            font-size: clamp(12.5px, 3.5vw, 14.5px);
         }
         .details-box li {
             margin-bottom: 12px;
-            padding-left: 25px;
+            padding-left: 22px;
+            line-height: 1.55;
             position: relative;
+        }
+        .details-box li:last-child {
+            margin-bottom: 0;
         }
         .details-box li::before {
             content: "✦";
@@ -228,10 +233,13 @@
             font-size: 14px;
             text-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
         }
+        .nw {
+            white-space: nowrap;
+        }
         .highlight-red {
             color: #ff6b6b;
             font-style: italic;
-            font-size: 13.5px;
+            font-size: inherit;
             display: block;
             margin-top: 8px;
             font-weight: bold;
@@ -239,7 +247,7 @@
         .highlight-sub {
             color: rgba(255, 255, 255, 0.7);
             font-style: italic;
-            font-size: 13.5px;
+            font-size: inherit;
         }
 
         .deposit-list {
@@ -249,13 +257,14 @@
         .deposit-item {
             display: flex;
             justify-content: space-between;
-            max-width: 210px; 
+            max-width: 250px; 
             margin-bottom: 5px;
-            font-size: 14px;
+            font-size: inherit;
             color: rgba(255,255,255,0.9);
         }
         .deposit-item strong {
             color: var(--accent);
+            white-space: nowrap;
         }
 
         .slider-section {
@@ -286,6 +295,8 @@
             flex: 0 0 100%; 
             width: 100%;
             height: auto; 
+            min-height: 220px;
+            background: rgba(255, 255, 255, 0.05);
             scroll-snap-align: center;
             border-radius: 12px;
             border: var(--glass-border);
@@ -308,6 +319,15 @@
             color: #ccc;
             margin-bottom: 25px;
             line-height: 1.6;
+        }
+
+        .footer-phone {
+            margin-bottom: 6px;
+        }
+        .footer-phone a {
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 600;
         }
         
         .footer-address span {
@@ -394,6 +414,20 @@
                 </div>
                 <div class="card-price">1.400.000 VNĐ <span class="price-unit">/ bạn</span></div>
             </div>
+
+            <div class="group-header">Nhóm 3</div>
+            <div class="price-card liquid-glass">
+                <div class="card-left">
+                    <div class="card-title">Chụp 1 buổi</div>
+                </div>
+                <div class="card-price">800.000 VNĐ <span class="price-unit">/ bạn</span></div>
+            </div>
+            <div class="price-card liquid-glass">
+                <div class="card-left">
+                    <div class="card-title">Chụp 2 buổi<br><span style="font-size: 13px; opacity: 0.8; font-weight: 500;">(Sáng - Chiều)</span></div>
+                </div>
+                <div class="card-price">1.200.000 VNĐ <span class="price-unit">/ bạn</span></div>
+            </div>
         </div>
 
         <div class="details-section">
@@ -401,12 +435,12 @@
                 <ul>
                     <li>Phụ kiện: <strong>Áo cử nhân quốc tế <span class="highlight-sub">(dành cho gói Đơn)</span>, Súng bong bóng, Bằng tốt nghiệp, SASH</strong>.</li>
                     <li>Trả toàn bộ file gốc.</li>
-                    <li>Mỗi bạn được chọn <strong>15 ảnh</strong> chỉnh sửa.</li>
-                    <li>Miễn phí đi lại trong bán kính <strong>10km</strong>.</li>
+                    <li>Mỗi bạn được chọn <strong class="nw">15 ảnh</strong> chỉnh sửa.</li>
+                    <li>Miễn phí đi lại trong bán kính <strong class="nw">10km</strong>.</li>
                     <li>Cọc trước để giữ lịch:
                         <div class="deposit-list">
                             <div class="deposit-item">
-                                <span>- Kỷ Đơn:</span> <strong>200.000 VNĐ</strong>
+                                <span>- Kỷ Yếu Đơn:</span> <strong>200.000 VNĐ</strong>
                             </div>
                             <div class="deposit-item">
                                 <span>- Nhóm 2:</span> <strong>400.000 VNĐ</strong>
@@ -435,18 +469,21 @@
         </div>
 
         <div class="footer">
+            <div class="footer-address footer-phone">
+                <span>SĐT:</span> <a href="tel:0398256746">0398256746</a>
+            </div>
             <div class="footer-address">
                 <span>Địa chỉ:</span> 179 Nguyễn Thị Minh Khai, P. Đức Xuân, Thái Nguyên
             </div>
 
             <div class="social-icons">
-                <a href="https://www.facebook.com/chutoan21" class="liquid-glass" target="_blank" title="Facebook">
+                <a href="https://www.facebook.com/chutoan21" class="liquid-glass" target="_blank" rel="noopener" title="Facebook">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
                 </a>
-                <a href="https://www.instagram.com/chutoan.fotos" class="liquid-glass" target="_blank" title="Instagram">
+                <a href="https://www.instagram.com/chutoan.fotos" class="liquid-glass" target="_blank" rel="noopener" title="Instagram">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                 </a>
-                <a href="https://zalo.me/0398256746" class="liquid-glass" target="_blank" title="Zalo">
+                <a href="https://zalo.me/0398256746" class="liquid-glass" target="_blank" rel="noopener" title="Zalo">
                     <span class="zalo-text">Zalo</span>
                 </a>
             </div>
@@ -455,7 +492,7 @@
 
     <script>
         const track = document.getElementById('sliderTrack');
-        let autoPlay = setInterval(() => {
+        const autoPlay = setInterval(() => {
             if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) {
                 track.scrollTo({ left: 0, behavior: 'smooth' });
             } else {
@@ -463,9 +500,10 @@
             }
         }, 3000); 
 
-        track.addEventListener('touchstart', () => {
-            clearInterval(autoPlay);
-        }, { passive: true });
+        // Dừng tự chạy khi khách chạm / bấm / rê chuột / lăn chuột vào slider
+        ['touchstart', 'pointerdown', 'mouseenter', 'wheel'].forEach(evt => {
+            track.addEventListener(evt, () => clearInterval(autoPlay), { passive: true });
+        });
     </script>
 </body>
 </html>
