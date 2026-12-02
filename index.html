@@ -24,6 +24,7 @@
     <meta name="twitter:image" content="https://res.cloudinary.com/uogkte7b/image/upload/v1796238130/Bang-gia-ky-yeu-preview.jpg">
 
     <title>Bảng Giá Kỷ Yếu - Chu Toàn (Liquid Glass PRO)</title>
+    <script>document.documentElement.classList.add('js');</script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -375,6 +376,82 @@
             font-size: 13px;
             letter-spacing: 0.5px;
         }
+
+        /* ===== MÁY TÍNH TỔNG TIỀN NHÓM ===== */
+        .calc-hint {
+            text-align: center;
+            font-size: 12.5px;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.7);
+            margin: -6px 0 14px;
+        }
+        .calc-card {
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            transition: margin-bottom 0.3s ease, box-shadow 0.3s ease;
+        }
+        .js .calc-card.reveal {
+            transition: opacity 0.7s ease var(--d, 0s), transform 0.7s ease var(--d, 0s), margin-bottom 0.3s ease, box-shadow 0.3s ease;
+        }
+        .calc-card.active {
+            margin-bottom: 6px;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4), var(--glass-shadow);
+        }
+        .calc-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s ease;
+        }
+        .calc-panel.open {
+            grid-template-rows: 1fr;
+        }
+        .calc-inner {
+            overflow: hidden;
+            min-height: 0;
+        }
+        .calc-box {
+            margin-bottom: 12px;
+            padding: 14px 20px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px dashed rgba(255, 255, 255, 0.35);
+        }
+        .calc-formula {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 4px;
+        }
+        .calc-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .calc-total-label {
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+        .calc-total-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--accent);
+            white-space: nowrap;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+        }
+
+        /* ===== HIỆU ỨNG HIỆN DẦN KHI CUỘN ===== */
+        .js .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.7s ease var(--d, 0s), transform 0.7s ease var(--d, 0s);
+        }
+        .js .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .js .reveal { opacity: 1; transform: none; transition: none; }
+        }
     </style>
 </head>
 <body>
@@ -402,32 +479,38 @@
             </div>
 
             <div class="group-header">Nhóm 2</div>
-            <div class="price-card liquid-glass">
+            <p class="calc-hint">Bấm vào gói để xem tổng tiền cả nhóm</p>
+            <div class="price-card calc-card liquid-glass" data-people="2" data-price="1000000" data-session="1 buổi" role="button" tabindex="0" aria-expanded="false">
                 <div class="card-left">
                     <div class="card-title">Chụp 1 buổi</div>
                 </div>
                 <div class="card-price">1.000.000 VNĐ <span class="price-unit">/ bạn</span></div>
             </div>
-            <div class="price-card liquid-glass">
+            <div class="calc-panel"><div class="calc-inner"><div class="calc-box"></div></div></div>
+            <div class="price-card calc-card liquid-glass" data-people="2" data-price="1400000" data-session="cả ngày" role="button" tabindex="0" aria-expanded="false">
                 <div class="card-left">
                     <div class="card-title">Chụp 2 buổi<br><span style="font-size: 13px; opacity: 0.8; font-weight: 500;">(Sáng - Chiều)</span></div>
                 </div>
                 <div class="card-price">1.400.000 VNĐ <span class="price-unit">/ bạn</span></div>
             </div>
+            <div class="calc-panel"><div class="calc-inner"><div class="calc-box"></div></div></div>
 
             <div class="group-header">Nhóm 3</div>
-            <div class="price-card liquid-glass">
+            <p class="calc-hint">Bấm vào gói để xem tổng tiền cả nhóm</p>
+            <div class="price-card calc-card liquid-glass" data-people="3" data-price="800000" data-session="1 buổi" role="button" tabindex="0" aria-expanded="false">
                 <div class="card-left">
                     <div class="card-title">Chụp 1 buổi</div>
                 </div>
                 <div class="card-price">800.000 VNĐ <span class="price-unit">/ bạn</span></div>
             </div>
-            <div class="price-card liquid-glass">
+            <div class="calc-panel"><div class="calc-inner"><div class="calc-box"></div></div></div>
+            <div class="price-card calc-card liquid-glass" data-people="3" data-price="1200000" data-session="cả ngày" role="button" tabindex="0" aria-expanded="false">
                 <div class="card-left">
                     <div class="card-title">Chụp 2 buổi<br><span style="font-size: 13px; opacity: 0.8; font-weight: 500;">(Sáng - Chiều)</span></div>
                 </div>
                 <div class="card-price">1.200.000 VNĐ <span class="price-unit">/ bạn</span></div>
             </div>
+            <div class="calc-panel"><div class="calc-inner"><div class="calc-box"></div></div></div>
         </div>
 
         <div class="details-section">
@@ -507,6 +590,48 @@
         ['touchstart', 'pointerdown', 'mouseenter', 'wheel'].forEach(evt => {
             track.addEventListener(evt, () => clearInterval(autoPlay), { passive: true });
         });
+
+        // Máy tính tổng tiền nhóm 2 / nhóm 3
+        const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        document.querySelectorAll('.calc-card').forEach(card => {
+            const panel = card.nextElementSibling;
+            const box = panel.querySelector('.calc-box');
+            const people = +card.dataset.people;
+            const price = +card.dataset.price;
+            box.innerHTML =
+                '<div class="calc-formula">' + people + ' bạn × ' + fmt(price) + ' VNĐ</div>' +
+                '<div class="calc-total"><span class="calc-total-label">Tổng cả nhóm · ' + card.dataset.session + '</span>' +
+                '<span class="calc-total-value">' + fmt(people * price) + ' VNĐ</span></div>';
+            const toggle = () => {
+                const open = !panel.classList.contains('open');
+                panel.classList.toggle('open', open);
+                card.classList.toggle('active', open);
+                card.setAttribute('aria-expanded', open);
+            };
+            card.addEventListener('click', toggle);
+            card.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+            });
+        });
+
+        // Hiệu ứng hiện dần khi cuộn
+        const revealEls = document.querySelectorAll('.group-header, .calc-hint, .price-card, .details-box, .slider-wrapper, .footer');
+        revealEls.forEach(el => el.classList.add('reveal'));
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(entries => {
+                let i = 0;
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.setProperty('--d', (i++ * 0.08) + 's');
+                        entry.target.classList.add('visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+            revealEls.forEach(el => io.observe(el));
+        } else {
+            revealEls.forEach(el => el.classList.add('visible'));
+        }
     </script>
 </body>
 </html>
